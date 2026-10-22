@@ -1,38 +1,32 @@
 .ImageTextBlock {
-  display: flex;
-  flex-direction: row;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  clear: both;
   margin: 2rem 0;
-  
   width: 100%;
   background-color: $color-grey-lighter;
   color: $color-black;
 
   @include respond(tab-port) {
-    flex-direction: column;
+    grid-template-columns: 1fr;
   }
 
   &__imgContainer {
     font-size: 0;
-    width: 200rem;
-
-    @include respond(tab-land) {
-      width: 250rem;
-    }
-
-    @include respond(tab-port) {
-      width: 100%;
-    }
-
-    
   }
 
   &__imgContainer > img {
     width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
-
 
   &__textBlock {
     padding: 2rem 4rem;
+
+    @include respond(tab-port) {
+      padding: 2rem;
+    }
   }
 
   &__heading {

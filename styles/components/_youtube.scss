@@ -1,5 +1,8 @@
 .YouTube {
+    display: block;
+    clear: both;
+    margin: 2rem 0;
     width: 100%;
-    min-height: 31.5rem;
+    aspect-ratio: 16 / 9;
     border: 0;
 }

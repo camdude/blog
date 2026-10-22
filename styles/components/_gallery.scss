@@ -1,27 +1,51 @@
+// Justified rows: every photo in a row shares one height and keeps its own
+// shape, and the row stretches to fill the width. Each item's --ratio
+// (width / height) is set inline by Gallery.js.
 .Gallery {
+  --row-height: 22rem;
+
   display: flex;
-  flex-direction: row;
-  justify-content: space-around;
   flex-wrap: wrap;
-  padding: 1rem;
+  justify-content: center;
+  gap: 1.6rem;
+  clear: both;
+  margin: 3rem 0;
+
+  // No extra space when it closes the post; the panel's padding covers that
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  @include respond(phone) {
+    --row-height: 14rem;
+    gap: 1rem;
+  }
 
   &__imgContainer {
-    max-width: 25rem;
-    padding: 0.6rem;
+    flex: var(--ratio) 1 calc(var(--ratio) * var(--row-height));
+    // Caps the stretch so a lone photo on a short last row stays sensible
+    max-width: calc(var(--ratio) * var(--row-height) * 1.25);
     text-align: center;
+  }
 
-    @include respond(phone) {
-      max-width: 20rem;
-    }
+  // Gallery items ignore their own float/centre position
+  & .Image__imgContainer {
+    float: none;
+    margin: 0;
+    width: auto;
+    max-width: none;
+  }
+
+  // Tapping opens the full image in the Modal
+  & .Image__imgContainer .Image__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: none;
   }
 
   &__imgAlt {
     font-size: 1.2rem;
     font-style: italic;
-  }
-
-  &__img {
-    min-width: 100%;
-    max-height: 30vh;
   }
 }

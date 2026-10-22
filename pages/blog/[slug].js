@@ -18,7 +18,9 @@ import Button from "../../components/Button";
 import YouTube from "../../components/YouTube";
 import TextBlock from "../../components/TextBlock";
 import ImageTextBlock from "../../components/ImageTextBlock";
+import FloatGroup from "../../components/FloatGroup";
 import { createFragmentId } from "../../utils/urlFunctions";
+import { groupFloatedImages } from "../../utils/portableText";
 import { useState } from "react";
 import ReactionElement from "../../components/ReactionElement";
 import Facebook from "../../components/Facebook";
@@ -130,6 +132,14 @@ export default function BlogPost({ blog, preview, siteOrigin }) {
             filename={asset.originalFilename}
             extension={asset.extension}
           />
+        );
+      },
+
+      floatGroup: ({ value: { image, body } }) => {
+        return (
+          <FloatGroup image={image} components={components}>
+            {body}
+          </FloatGroup>
         );
       },
 
@@ -385,60 +395,70 @@ export default function BlogPost({ blog, preview, siteOrigin }) {
 
       {preview && <PreviewBanner />}
 
-      <article id="Content">
-        <NextImage
-          className="BlogPost__coverImage"
-          src={urlFor(blog.coverImage).url()}
-          width={blog.coverImage.metadata.dimensions.width}
-          height={blog.coverImage.metadata.dimensions.height}
-          alt=""
-          placeholder="blur"
-          blurDataURL={blog.coverImage.metadata.lqip}
-          loading="lazy"
-        />
+      <article id="Content" className="BlogPost">
+        <div className="BlogPost__cover">
+          <div
+            className="BlogPost__coverBackdrop"
+            style={{ backgroundImage: `url(${blog.coverImage.metadata.lqip})` }}
+          />
+          <NextImage
+            className="BlogPost__coverImage"
+            src={urlFor(blog.coverImage).url()}
+            width={blog.coverImage.metadata.dimensions.width}
+            height={blog.coverImage.metadata.dimensions.height}
+            alt=""
+            placeholder="blur"
+            blurDataURL={blog.coverImage.metadata.lqip}
+            loading="lazy"
+          />
+        </div>
 
         <Section color="grey">
-          <h1 className="BlogPost__title">
-            {blog.title}
-          </h1>
+          <div className="BlogPost__panel">
+            <header className="BlogPost__header">
+              <h1 className="BlogPost__title">
+                {blog.title}
+              </h1>
 
-          <div className="BlogPost__detailSection">
-            <h4 className="BlogPost__detail">
-              <FontAwesomeIcon
-                className="BlogPost__detailIcon"
-                icon="user"
+              <div className="BlogPost__detailSection">
+                <h4 className="BlogPost__detail">
+                  <FontAwesomeIcon
+                    className="BlogPost__detailIcon"
+                    icon="user"
+                  />
+                  {blog.author.name}
+                </h4>
+
+                <h4 className="BlogPost__detail">
+                  <FontAwesomeIcon
+                    className="BlogPost__detailIcon"
+                    icon="calendar-alt"
+                  />
+                  {moment(blog.date).format("MMMM Do, YYYY")}
+                </h4>
+
+                <div className="BlogPost__detail">
+                  <FontAwesomeIcon
+                    className="BlogPost__detailIcon"
+                    icon="tag"
+                  />
+
+                  <Link
+                    className="BlogPost__tag"
+                    href={`/blog?tag=${blog.tags}`}
+                  >
+                    {blog.tags}
+                  </Link>
+                </div>
+              </div>
+            </header>
+
+            <div className="BlogPost__content">
+              <PortableText
+                value={groupFloatedImages(blog.content)}
+                components={components}
               />
-              {blog.author.name}
-            </h4>
-
-            <h4 className="BlogPost__detail">
-              <FontAwesomeIcon
-                className="BlogPost__detailIcon"
-                icon="calendar-alt"
-              />
-              {moment(blog.date).format("MMMM Do, YYYY")}
-            </h4>
-
-            <div className="BlogPost__detail">
-              <FontAwesomeIcon
-                className="BlogPost__detailIcon"
-                icon="tag"
-              />
-
-              <Link
-                className="BlogPost__tag"
-                href={`/blog?tag=${blog.tags}`}
-              >
-                {blog.tags}
-              </Link>
             </div>
-          </div>
-
-          <div className="BlogPost__content">
-            <PortableText
-              value={blog.content}
-              components={components}
-            />
           </div>
         </Section>
       </article>

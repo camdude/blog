@@ -1,0 +1,49 @@
+// Contains a floated image so it never hangs past the text it belongs to
+.FloatGroup {
+  display: flow-root;
+  margin-bottom: 1.6rem;
+
+  // On wide screens, let the photo hang out into the panel's side margin, so
+  // it can be bigger without taking more width from the text beside it.
+  // (100cqi - 100%) / 2 is the margin available beside the reading column.
+  &--left .Image__imgContainer--left,
+  &--right .Image__imgContainer--right {
+    width: 36rem;
+    max-width: none;
+  }
+
+  &--left .Image__imgContainer--left {
+    margin-left: calc(-1 * min(11rem, (100cqi - 100%) / 2));
+  }
+
+  &--right .Image__imgContainer--right {
+    margin-right: calc(-1 * min(11rem, (100cqi - 100%) / 2));
+  }
+
+  // Laptops and below: back to the regular in-column float
+  @include respond(tab-land) {
+    &--left .Image__imgContainer--left,
+    &--right .Image__imgContainer--right {
+      width: 35%;
+      max-width: 32rem;
+    }
+
+    &--left .Image__imgContainer--left {
+      margin-left: 0;
+    }
+
+    &--right .Image__imgContainer--right {
+      margin-right: 0;
+    }
+  }
+
+  // Tablet and phone: centred above its paragraph
+  @include respond(tab-port) {
+    &--left .Image__imgContainer--left,
+    &--right .Image__imgContainer--right {
+      margin-inline: auto;
+      width: 100%;
+      max-width: 40rem;
+    }
+  }
+}

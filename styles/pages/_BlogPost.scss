@@ -1,21 +1,86 @@
-.BlogPost {
-  &__coverImage {
-    display: block;
-    padding: 0 20%;
-    width: 100%;
-    background-color: $color-secondary;
+// How far the white panel rides up over the cover's blurred backdrop
+$panel-overlap: 6rem;
 
-    @include respond(tab-land) {
-      padding: 0 10%;
-    }
+.BlogPost {
+  overflow-x: clip;
+
+  // The panel does the centring, so the section only needs a gutter
+  & .Section {
+    padding: 0 2rem;
 
     @include respond(tab-port) {
       padding: 0;
     }
   }
 
+  // Blurred, darkened copy of the cover fills the band either side of it
+  &__cover {
+    position: relative;
+    overflow: hidden;
+    padding-bottom: $panel-overlap; // backdrop strip for the panel to overlap
+    background-color: $color-black;
+
+    @include respond(tab-port) {
+      padding-bottom: 0;
+    }
+  }
+
+  &__coverBackdrop {
+    position: absolute;
+    inset: 0;
+    background-position: center;
+    background-size: cover;
+    filter: blur(3rem) saturate(1.6) brightness(0.55);
+    transform: scale(1.2); // hides the soft edges the blur leaves
+
+    @include respond(tab-port) {
+      display: none;
+    }
+  }
+
+  // Cover images have titles baked in, so never crop them — just cap the width.
+  // Same width as the panel so their edges line up.
+  &__coverImage {
+    position: relative;
+    display: block;
+    margin: 0 auto;
+    width: min(#{$wide-width}, 100% - 4rem);
+
+    @include respond(tab-port) {
+      width: 100%;
+    }
+  }
+
+  // White "paper" the article sits on. It's a size container so blocks inside
+  // can break out of the reading column to the panel's full width (100cqi).
+  &__panel {
+    position: relative;
+    container-type: inline-size;
+    margin: -$panel-overlap auto 0;
+    padding: 5rem 6rem;
+    width: min(#{$wide-width}, 100%);
+    background-color: $color-white;
+    box-shadow: 0 0.4rem 2.4rem rgba($color-black, 0.12);
+
+    @include respond(tab-land) {
+      padding: 5rem 4rem;
+    }
+
+    @include respond(tab-port) {
+      margin-top: 0;
+      padding: 3rem 2rem;
+      box-shadow: none;
+    }
+  }
+
+  &__header {
+    margin: 0 auto 2rem;
+    width: 100%;
+    max-width: $reading-width;
+  }
+
   &__title {
-    display: inline-block;
+    display: block;
     margin-bottom: 0.8rem;
     font-size: 3.6rem;
     font-weight: 700;
@@ -73,10 +138,22 @@
   }
 
   &__content {
-    margin-top: 2rem;
+    margin: 0 auto;
+    width: 100%;
+    max-width: $reading-width;
     font-size: $default-font-size;
     overflow-wrap: break-word;
     word-wrap: break-word;
     hyphens: auto;
+
+    // Break out to the panel's full inner width. Margin-based rather than
+    // transform, so the image Modal's position: fixed still works in a gallery
+    // Only image blocks break out; text, video, files and embeds stay in the column
+    & > .Gallery,
+    & > .Image__imgContainer--center,
+    & > .Banner {
+      margin-left: calc(50% - 50cqi);
+      width: 100cqi;
+    }
   }
 }

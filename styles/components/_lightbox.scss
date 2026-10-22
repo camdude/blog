@@ -1,0 +1,33 @@
+// Theme for yet-another-react-lightbox (components/Lightbox.js)
+.yarl__root {
+  --yarl__color_backdrop: rgba(17, 17, 17, 0.94);
+  --yarl__color_button: rgba(255, 255, 255, 0.85);
+  --yarl__color_button_active: #{$color-tertiary};
+  --yarl__icon_size: 3.2rem;
+
+  // Caption sits under the photo on a soft fade rather than a grey bar
+  --yarl__slide_captions_container_background: linear-gradient(
+    transparent,
+    rgba(0, 0, 0, 0.75)
+  );
+  --yarl__slide_captions_container_padding: 3.2rem 1.6rem 2rem;
+  --yarl__slide_description_max_lines: 4;
+}
+
+.yarl__slide_description {
+  font-size: 1.6rem;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.yarl__counter {
+  font-size: 1.4rem;
+}
+
+// Touch devices swipe instead, so the side arrows only get in the way
+@media (hover: none) {
+  .yarl__navigation_prev,
+  .yarl__navigation_next {
+    display: none;
+  }
+}

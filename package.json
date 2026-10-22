@@ -29,6 +29,7 @@
     "react-ga": "^3.3.0",
     "react-reftagger": "^2.1.0",
     "sass": "^1.86.3",
-    "swr": "^2.4.1"
+    "swr": "^2.4.1",
+    "yet-another-react-lightbox": "^3.32.2"
   }
 }

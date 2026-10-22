@@ -9,6 +9,14 @@
 html {
   font-size: 62.5%; // This decides what 1rem is
   scroll-behavior: smooth;
+
+  @include respond(big-desktop) {
+    font-size: 68.75%; // 1rem = 11px
+  }
+
+  @include respond(ultra) {
+    font-size: 81.25%; // 1rem = 13px
+  }
 }
 
 body {

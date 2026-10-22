@@ -2,28 +2,38 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin: 1rem;
-  padding: 1rem;
+  clear: both;
+  margin: 1.6rem 0;
+  padding: 1rem 1.6rem;
   border-radius: 1rem;
-  background-color: $color-white;
-  border: 0.2rem solid $color-white;
+  background-color: $color-grey-lighter;
+  border: 0.2rem solid $color-grey;
+  border-left: 0.5rem solid $color-secondary;
   color: $color-black;
   text-decoration: none;
+  transition: border-color 0.2s, background-color 0.2s;
 
   &:hover {
-    background-color: $color-grey-lighter;
-    border: 0.2rem solid $color-grey-dark;
+    border-color: $color-secondary;
+    background-color: $color-white;
     text-decoration: underline;
     cursor: pointer;
+  }
+
+  // The download arrow, not the file-type icon
+  & > &__icon {
+    color: $color-secondary;
   }
 
   &__file {
     display: flex;
     align-items: center;
+    min-width: 0;
   }
 
   &__icon {
     display: inline-block;
+    flex-shrink: 0;
     width: 3rem;
     margin: 0.5rem;
     line-height: 0;
@@ -32,6 +42,8 @@
 
   &__link {
     display: inline-block;
-    margin-left: 2rem;
+    margin-left: 1.6rem;
+    font-size: $default-font-size;
+    overflow-wrap: anywhere;
   }
 }

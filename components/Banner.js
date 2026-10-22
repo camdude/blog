@@ -3,7 +3,7 @@ import { urlFor } from "../lib/api";
 
 const Banner = ({ image, alt, link }) => {
   return (
-    <a href={link} target="_blank">
+    <a className="Banner" href={link} target="_blank">
       <NextImage
         className="Image__image--full"
         src={urlFor(image).url()}

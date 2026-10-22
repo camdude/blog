@@ -14,12 +14,14 @@ Media Query Manager
 900 - 1200px:   Tablet landscape
 1200 - 1800px:    Normal styles
 1800px + :      Big desktop
+2560px + :      Ultra (1440p / 4K)
 
 $breakpoint argument choices:
 - phone
 - tab-port
 - tab-land
 - big-desktop
+- ultra
 
 ORDER: Base + typography > general layout + grid > page layout > components
 ***/
@@ -35,5 +37,8 @@ ORDER: Base + typography > general layout + grid > page layout > components
   }
   @if $breakpoint == big-desktop {
       @media (min-width: 112.5em) {@content};      //1800px
+  }
+  @if $breakpoint == ultra {
+      @media (min-width: 160em) {@content};      //2560px
   }
 }

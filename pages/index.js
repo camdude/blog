@@ -35,16 +35,21 @@ export default function Home() {
           <div className="section-about__content">
             <h2 className="heading-secondary">About Me</h2>
             <p className="paragraph">
-              Hi, I'm Cameron, a current{" "}
+              Hi, I'm Cameron. In 2025 I moved from Launceston, Tasmania, to
+              Sydney to study at{" "}
               <a className="link" href="https://moore.edu.au/" target="_blank">
                 Moore Theological College
-              </a>{" "}
-              student who moved from Launceston, Tasmania. I enjoy playing clarinet in concert
-              bands, playing board games, bushwalking, hanging out with friends,
-              and when I can, getting out of the city lights to stargaze.
+              </a>
+              . I love playing clarinet, going to orchestral concerts, playing
+              board games with friends, bushwalking, and getting away from the
+              city lights to stargaze whenever I can.
             </p>
             <p className="paragraph">
-              I've previously worked for the{" "}
+              I completed a two-year{" "}
+              <a className="link" href="https://mts.com.au/" target="_blank">
+                MTS
+              </a>{" "}
+              apprenticeship with{" "}
               <a className="link" href="https://afes.org.au/" target="_blank">
                 AFES
               </a>{" "}
@@ -56,22 +61,36 @@ export default function Home() {
               >
                 The Branch
               </a>{" "}
-              after completing my 2-year{" "}
-              <a className="link" href="https://mts.com.au/" target="_blank">
-                MTS
-              </a>{" "}
-              apprenticeship with both of them in 2022.
+              in 2022, then stayed on to work with both.
             </p>
             <p className="paragraph">
-              During my theological studies I have the privilege of serving at <a className="link" href="https://ingleburn.church/" target="_blank">St Barnabas Anglican Church</a>{" "} in Ingleburn.
+              Alongside my studies, I'm grateful to be serving at{" "}
+              <a
+                className="link"
+                href="https://ingleburn.church"
+                target="_blank"
+              >
+                St Barnabas Anclican Church
+              </a>
+              {" "}in Ingleburn.
             </p>
+            {/* <p className="paragraph">
+              Alongside my studies, I'm grateful to serve at{" "}
+              <a
+                className="link"
+                href="https://phillipjensen.com/two-ways-ministries/"
+                target="_blank"
+              >
+                Two Ways Ministries
+              </a>
+              , where I'm being trained by Phillip Jensen.
+            </p> */}
             <p className="paragraph">
-              Over many years, I believe God has been growing my character,
-              conviction and competencies, for his use in gospel ministry. I
-              hope to continue developing those qualities in order to serve him
-              more effectively. I have a passion for seeing people come to know
-              Christ and encouraging others to be constantly growing in their
-              own spiritual maturity.
+              Over many years, God has been shaping my character, convictions
+              and competencies for gospel ministry. I want to keep growing in
+              them so I can serve him more faithfully. Above all, I long to see
+              people come to know Christ, and to encourage other believers to
+              keep growing to maturity.
             </p>
           </div>
           <div className="section-about__partner">
@@ -86,6 +105,11 @@ export default function Home() {
                   <img src="/stbarnabas.png" alt="St Barnabas Anglican" />
                 </a>
               </div>
+              {/* <div className="section-about__image">
+                <a href="https://phillipjensen.com/two-ways-ministries/" target="_blank">
+                  <img src="/twm.png" alt="Two Ways Ministries" />
+                </a>
+              </div> */}
               {/* <div className="section-about__image">
                 <a href="https://afes.org.au/" target="_blank">
                   <img src="/afes.png" alt="AFES" />

@@ -20,9 +20,13 @@ import {
   faReply,
   faHeart,
   faLink,
+  faExpand,
 } from "@fortawesome/free-solid-svg-icons";
 import { faSquareFacebook, faGithub } from "@fortawesome/free-brands-svg-icons";
 import "@fortawesome/fontawesome-svg-core/styles.css";
+import "yet-another-react-lightbox/styles.css";
+import "yet-another-react-lightbox/plugins/captions.css";
+import "yet-another-react-lightbox/plugins/counter.css";
 import "../styles/index.scss";
 import { Nobile } from "next/font/google";
 
@@ -48,7 +52,8 @@ library.add(
   faComments,
   faReply,
   faHeart,
-  faLink
+  faLink,
+  faExpand
 );
 import { useEffect } from "react";
 import { useRouter } from "next/router";
