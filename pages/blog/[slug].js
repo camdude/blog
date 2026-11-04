@@ -25,6 +25,11 @@ import { useState } from "react";
 import ReactionElement from "../../components/ReactionElement";
 import Facebook from "../../components/Facebook";
 import Banner from "../../components/Banner";
+import {
+  SUBSCRIBER_FLAG_COOKIE,
+  subscriberFlagCookie,
+  clearSubscriberFlagCookie,
+} from "../../utils/subscriber";
 
 export default function BlogPost({ blog, preview, siteOrigin }) {
   const reactionHeading = (Tag) => ({ children }) => {
@@ -531,10 +536,8 @@ export default function BlogPost({ blog, preview, siteOrigin }) {
 //   };
 // }
 
-export async function getServerSideProps({ params, req, preview = false }) {
-  console.log(params.slug)
+export async function getServerSideProps({ params, req, res, preview = false }) {
   const post = await checkProtection(params.slug)
-  console.log("post:", post)
 
   if (!post) {
     return { notFound: true }
@@ -548,15 +551,23 @@ export async function getServerSideProps({ params, req, preview = false }) {
       ? await getSubscriberByToken(cookieToken)
       : null
 
-    console.log(cookieToken, subscriber)
-
     if (!subscriber) {
+      // Drop a stale flag so the list stops showing this reader as unlocked
+      if (req.cookies[SUBSCRIBER_FLAG_COOKIE]) {
+        res.setHeader("Set-Cookie", clearSubscriberFlagCookie())
+      }
+
       return {
         redirect: {
-          destination: '/blog?err=401',
+          destination: `/blog?locked=${encodeURIComponent(post.slug)}`,
           permanent: false,
         },
       }
+    }
+
+    // Subscribers from before the flag cookie existed pick it up here
+    if (!req.cookies[SUBSCRIBER_FLAG_COOKIE]) {
+      res.setHeader("Set-Cookie", subscriberFlagCookie())
     }
   }
 

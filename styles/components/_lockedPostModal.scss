@@ -1,0 +1,134 @@
+.LockedPostModal {
+  margin: auto;
+  border: none;
+  border-radius: 1rem;
+  padding: 0;
+  width: calc(100% - 3.2rem);
+  max-width: 56rem;
+  max-height: calc(100vh - 3.2rem);
+  overflow-y: auto;
+  background-color: $color-white;
+  color: $default-font-color;
+
+  &::backdrop {
+    background-color: rgba(17, 17, 17, 0.7);
+  }
+
+  &__panel {
+    outline: none;
+  }
+
+  // Post preview: the cover sits behind a heavy navy wash, since most covers
+  // carry their own text and would fight with the title otherwise
+  &__header {
+    position: relative;
+    overflow: hidden;
+    padding: 4.8rem 3.2rem 3.2rem;
+    background-color: $color-primary-dark;
+    color: $color-white;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        rgba($color-primary-dark, 0.7),
+        rgba($color-primary-dark, 0.97) 75%,
+        $color-primary-dark
+      );
+    }
+
+    @include respond(phone) {
+      padding: 4.8rem 1.6rem 2.4rem;
+    }
+  }
+
+  &__cover {
+    object-fit: cover;
+    // Covers often carry a title banner along the bottom; keep the top instead
+    object-position: top;
+  }
+
+  &__headerContent {
+    position: relative;
+    z-index: 1;
+  }
+
+  &__close {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+    z-index: 2;
+    border: none;
+    padding: 0.8rem;
+    background: none;
+    font-size: 2rem;
+    line-height: 1;
+    color: rgba($color-white, 0.85);
+    cursor: pointer;
+
+    &:hover {
+      color: $color-white;
+    }
+
+    &:focus {
+      outline: none;
+    }
+
+    &:focus-visible {
+      border-radius: 50%;
+      box-shadow: 0 0 0 0.3rem rgba($color-white, 0.5);
+    }
+  }
+
+  &__eyebrow {
+    margin-bottom: 0.8rem;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: rgba($color-white, 0.8);
+  }
+
+  &__title {
+    margin-bottom: 1.2rem;
+    font-size: 2.8rem;
+    line-height: 1.2;
+    text-transform: capitalize;
+    color: $color-white;
+  }
+
+  &__description {
+    font-size: 1.7rem;
+    font-style: italic;
+    line-height: 1.5;
+    color: rgba($color-white, 0.9);
+  }
+
+  // How to get access
+  &__body {
+    padding: 2.8rem 3.2rem 2.4rem;
+
+    @include respond(phone) {
+      padding: 2.4rem 1.6rem;
+    }
+  }
+
+  &__signupTitle {
+    margin-bottom: 0.8rem;
+    font-size: 2rem;
+    color: $color-primary;
+  }
+
+  &__note {
+    font-size: 1.4rem;
+    text-align: center;
+    color: $color-grey-dark;
+  }
+
+  // The form normally sits on a coloured section as its own white box
+  .Mailchimp {
+    margin: 1.6rem 0;
+    padding: 0;
+  }
+}

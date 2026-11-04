@@ -1,8 +1,17 @@
 import Link from "next/link";
 import moment from "moment";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import LockBadge from "./LockBadge";
 
-const Card = ({ title, author, date, children, link, placeholder = false }) => {
+const Card = ({
+  title,
+  author,
+  date,
+  children,
+  link,
+  lock,
+  placeholder = false,
+}) => {
   if (placeholder) {
     return (
       <div className="Card">
@@ -21,6 +30,9 @@ const Card = ({ title, author, date, children, link, placeholder = false }) => {
   } else {
     return (
       <div className="Card">
+        {lock && (
+          <LockBadge className="Card__lock" unlocked={lock === "unlocked"} />
+        )}
         <Link className="Card__title" {...link}>
           {title}
         </Link>

@@ -13,7 +13,6 @@ import {
   faCalendarAlt,
   faTag,
   faEnvelope,
-  faRss,
   faFile,
   faDownload,
   faComments,
@@ -21,6 +20,8 @@ import {
   faHeart,
   faLink,
   faExpand,
+  faLock,
+  faLockOpen,
 } from "@fortawesome/free-solid-svg-icons";
 import { faSquareFacebook, faGithub } from "@fortawesome/free-brands-svg-icons";
 import "@fortawesome/fontawesome-svg-core/styles.css";
@@ -46,14 +47,15 @@ library.add(
   faEnvelope,
   faSquareFacebook,
   faGithub,
-  faRss,
   faFile,
   faDownload,
   faComments,
   faReply,
   faHeart,
   faLink,
-  faExpand
+  faExpand,
+  faLock,
+  faLockOpen
 );
 import { useEffect } from "react";
 import { useRouter } from "next/router";

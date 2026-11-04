@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { useEffect, useState } from "react";
 
 import Button from "../components/Button";
 import PostList from "../components/PostList";
@@ -14,42 +13,61 @@ import CardImage from "../components/CardImage";
 import Card from "../components/Card";
 import { useRouter } from "next/router";
 import PreviewBanner from "../components/PreviewBanner";
+import LockedPostModal from "../components/LockedPostModal";
+import { hasSubscriberFlag } from "../utils/subscriber";
 
-const BlogList = ({ blogs, filter }) => {
-  return blogs.map((post) =>
-    filter.view.list ? (
-      <CardImage
-        key={post.slug}
-        coverImage={post.coverImage}
-        title={post.title}
-        author={post.author.name}
-        date={post.date}
-        link={{
-          href: `/blog/${post.slug}`,
-        }}
-      >
+const BlogList = ({ blogs, filter, hasAccess, onLockedClick }) => {
+  return blogs.map((post) => {
+    const isLocked = post.isProtected && !hasAccess;
+    const props = {
+      coverImage: post.coverImage,
+      title: post.title,
+      author: post.author.name,
+      date: post.date,
+      lock: post.isProtected ? (isLocked ? "locked" : "unlocked") : null,
+      link: {
+        href: `/blog/${post.slug}`,
+        onClick: (e) => {
+          // Let ctrl/cmd-click open a tab; the server sends that tab to the pop-up
+          if (!isLocked || e.metaKey || e.ctrlKey || e.shiftKey) return;
+          e.preventDefault();
+          onLockedClick(post.slug);
+        },
+      },
+    };
+
+    return filter.view.list ? (
+      <CardImage key={post.slug} {...props}>
         {post.description}
       </CardImage>
     ) : (
-      <Card
-        key={post.slug}
-        coverImage={post.coverImage}
-        title={post.title}
-        author={post.author.name}
-        date={post.date}
-        link={{
-          href: `/blog/${post.slug}`,
-        }}
-      >
+      <Card key={post.slug} {...props}>
         {post.description}
       </Card>
-    )
-  );
+    );
+  });
 };
 
 export default function Blog({ blogs: initialBlogs, preview, tags }) {
   const router = useRouter();
-  const { err } = router.query;
+  const { err, locked, ...otherQuery } = router.query;
+
+  // Read after mount: the page is static, so the server can't know who's subscribed
+  const [hasAccess, setHasAccess] = useState(false);
+  useEffect(() => setHasAccess(hasSubscriberFlag()), []);
+
+  // A card click, or ?locked=<slug> when the server bounced a direct visit
+  const [clickedSlug, setClickedSlug] = useState(null);
+  const lockedSlug = clickedSlug || locked;
+
+  const closeLockedPost = () => {
+    setClickedSlug(null);
+    if (locked) {
+      router.replace({ pathname: "/blog", query: otherQuery }, undefined, {
+        shallow: true,
+      });
+    }
+  };
 
   const [formOpen, setFormOpen] = useState(false);
   const [filter, setFilter] = useState({
@@ -58,13 +76,8 @@ export default function Blog({ blogs: initialBlogs, preview, tags }) {
     tag: { selected: "" },
   });
 
-  const {
-    blogs,
-    isLoadingMore,
-    isReachingEnd,
-    loadMore,
-  } = useGetBlogsPages({
-    blogs: initialBlogs,
+  const { blogs, isLoadingMore, isReachingEnd, loadMore } = useGetBlogsPages({
+    initialBlogs,
     filter,
   });
 
@@ -74,71 +87,43 @@ export default function Blog({ blogs: initialBlogs, preview, tags }) {
         title: "Blog",
         type: "website",
         url: "/blog",
-        desc:
-          "This space is a place for me to collect and share my thoughts on what I'm currently thinking and learning.",
+        desc: "Sermons I've preached, prayer updates from theological college and ministry, resources from ministry training, and the occasional side project.",
       }}
     >
-      {err == 401 && <AlertMessage>
-          <h2 className="heading-tertiary u-center-text">Unauthorized Access</h2>
-          <p className="paragraph u-center-text">Use the link in the most recent email you received from me.</p>
-        </AlertMessage>}
+      {err == 401 && (
+        <AlertMessage>
+          <h2 className="heading-tertiary u-center-text">
+            That link didn't work
+          </h2>
+          <p className="paragraph u-center-text">
+            Use the link in the most recent email you received from me.
+          </p>
+        </AlertMessage>
+      )}
       {preview && <PreviewBanner />}
 
       <Section color="secondary">
         <h2 className="heading-secondary">Blog</h2>
 
         <p className="paragraph">
-          This space is a place for me to collect and share my thoughts on what
-          I'm currently thinking and learning. These topics could range from
-          what I'm doing in ministry to the random interests I have or anything
-          else I might think is worthwhile sharing.
+          This is where I share what I've been learning and doing in ministry.
+          You'll find sermons I've preached, prayer updates from theological
+          college and the ministry years before it, ministry training
+          resources, projects I'm working on and anything else I feel like
+          posting.
         </p>
 
         <p className="paragraph">
-          If you would like to get email updates, particularly for what I'm
-          doing at college, please click the subscribe button below.
+          If you'd like to become a prayer partner, click the subscribe button
+          below. You'll get my updates by email, particularly about what I'm
+          doing at college, and access to the prayer updates here on the blog.
         </p>
 
         <div className="u-center-text">
-          <Button onClick={() => setFormOpen(!formOpen)}>
-            SUBSCRIBE
-          </Button>
+          <Button onClick={() => setFormOpen(!formOpen)}>SUBSCRIBE</Button>
         </div>
 
-        {formOpen && (
-          <div>
-            <Mailchimp title="Cameron Clifford's Prayer Updates" />
-
-            <div className="u-center-text">
-              <p>
-                You can also subscribe via RSS, if that is something you use.
-              </p>
-
-              <a
-                className="icon icon--rss"
-                href="http://cameronclifford.com/api/feed/rss"
-                target="blank"
-                rel="noreferrer"
-              >
-                <FontAwesomeIcon icon="rss" />
-              </a>
-
-              <a
-                className="icon"
-                href="https://feedly.com/i/subscription/feed%2Fhttps%3A%2F%2Fcameronclifford.com%2Fapi%2Ffeed%2Frss"
-                target="blank"
-                rel="noreferrer"
-              >
-                <img
-                  id="feedlyFollow"
-                  src="http://s3.feedly.com/img/follows/feedly-follow-rectangle-flat-big_2x.png"
-                  alt="follow us in feedly"
-                  width="80"
-                />
-              </a>
-            </div>
-          </div>
-        )}
+        {formOpen && <Mailchimp title="Cameron Clifford's Prayer Updates" />}
       </Section>
 
       <Section color="grey">
@@ -149,13 +134,15 @@ export default function Blog({ blogs: initialBlogs, preview, tags }) {
           filter={filter}
           tagList={tags}
         >
-          <BlogList blogs={blogs} filter={filter} />
+          <BlogList
+            blogs={blogs}
+            filter={filter}
+            hasAccess={hasAccess}
+            onLockedClick={setClickedSlug}
+          />
         </PostList>
 
-        <Button
-          onClick={loadMore}
-          disabled={isReachingEnd || isLoadingMore}
-        >
+        <Button onClick={loadMore} disabled={isReachingEnd || isLoadingMore}>
           {isLoadingMore
             ? "..."
             : isReachingEnd
@@ -163,6 +150,12 @@ export default function Blog({ blogs: initialBlogs, preview, tags }) {
               : "More Blogs"}
         </Button>
       </Section>
+
+      <LockedPostModal
+        open={Boolean(lockedSlug)}
+        post={blogs.find((post) => post.slug === lockedSlug)}
+        onClose={closeLockedPost}
+      />
     </Layout>
   );
 }

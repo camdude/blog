@@ -1,0 +1,32 @@
+.LockBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border-radius: 2rem;
+  padding: 0.6rem 1.2rem;
+  // Sits on any cover image, so it's solid with a light edge and a shadow
+  // rather than translucent, to stay readable on both light and dark photos
+  background-color: $color-primary-dark;
+  box-shadow:
+    0 0 0 0.15rem rgba($color-white, 0.9),
+    0 0.2rem 0.8rem rgba(0, 0, 0, 0.35);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: $color-white;
+
+  &--unlocked {
+    background-color: $color-secondary-dark;
+  }
+
+  // Nobile's tall ascent leaves the text sitting high in its line box.
+  // Trimming the box to the capitals lets flexbox centre it properly.
+  &__label {
+    text-box: trim-both cap alphabetic;
+
+    @supports not (text-box: trim-both cap alphabetic) {
+      position: relative;
+      top: 0.1rem;
+    }
+  }
+}

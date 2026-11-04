@@ -3,6 +3,7 @@ import { urlFor } from "../lib/api";
 import moment from "moment";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Image from "next/image";
+import LockBadge from "./LockBadge";
 
 const CardImage = ({
   title,
@@ -11,6 +12,7 @@ const CardImage = ({
   date,
   children,
   link,
+  lock,
   placeholder = false,
 }) => {
   if (placeholder) {
@@ -53,6 +55,12 @@ const CardImage = ({
           />
           ) : (
             <div className="CardImage__blankImage" />
+          )}
+          {lock && (
+            <LockBadge
+              className="CardImage__lock"
+              unlocked={lock === "unlocked"}
+            />
           )}
         </div>
         <div className="CardImage__content">

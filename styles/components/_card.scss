@@ -4,6 +4,12 @@
   width: 100%;
   background-color: $color-white;
 
+  &__lock {
+    display: flex;
+    width: fit-content;
+    margin-bottom: 1rem;
+  }
+
   &__title {
     display: inline-block;
     margin-bottom: 0.8rem;
