@@ -28,7 +28,7 @@ Blog post body content is Sanity Portable Text rendered via `@portabletext/react
 
 ### Authentication / Protected Posts
 
-Some blog posts are marked protected in Sanity. When a user subscribes via Mailchimp, the webhook at [/api/mailchimp-webhook](pages/api/mailchimp-webhook.js) creates a `subscriber` document in Sanity with a UUID token. The token is verified via [/api/auth/verify](pages/api/auth/verify.js) and stored in a cookie to gate access to protected content in [[slug].js](pages/blog/[slug].js).
+Some blog posts are marked protected in Sanity. When a user subscribes via Mailchimp, the webhook at [/api/mailchimp-webhook](pages/api/mailchimp-webhook.js) creates a `subscriber` document in Sanity with a UUID token. Mailchimp can call the webhook several times for one signup, so `getOrCreateSubscriber` reuses an existing subscriber (matched by email) and keys new documents as `subscriber-<mailchimp id>`, so repeat calls never create duplicates. The token is verified via [/api/auth/verify](pages/api/auth/verify.js) and stored in a cookie to gate access to protected content in [[slug].js](pages/blog/[slug].js).
 
 ### Feeds
 
@@ -47,8 +47,8 @@ Required in `.env.local`:
 | `SANITY_PROJECT_ID` | Sanity project ID |
 | `SANITY_DATASET_NAME` | Dataset (e.g. `production`) |
 | `SANITY_PREVIEW_SECRET` | Secret for preview mode |
-| `SANITY_READ_TOKEN` | Read-only Sanity token |
-| `SANITY_API_TOKEN` | Write token (used for subscriber creation) |
+| `SANITY_READ_TOKEN` | Despite the name, an **Editor** token: used by the default client for all queries *and* for subscriber creation in the webhook |
+| `SANITY_API_TOKEN` | **Viewer** token ("blog preview" in Sanity): used by `previewClient` to read drafts; cannot create, update or delete |
 | `MAILCHIMP_API_KEY` | Mailchimp API key |
 | `MAILCHIMP_SERVER_PREFIX` | Mailchimp server region (e.g. `us7`) |
 | `MAILCHIMP_AUDIENCE_ID` | Mailchimp list/audience ID |

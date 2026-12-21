@@ -1,7 +1,7 @@
 // pages/api/mailchimp-webhook.js
 import mailchimp from '@mailchimp/mailchimp_marketing'
 import { randomUUID } from 'crypto'
-import { addSubscriber } from '../../lib/api'
+import { getOrCreateSubscriber } from '../../lib/api'
 
 mailchimp.setConfig({
     apiKey: process.env.MAILCHIMP_API_KEY,
@@ -33,22 +33,25 @@ export default async function handler(req, res) {
     const lname = req.body['data[merges][LNAME]'] || ''
     const id = req.body['data[id]']
     const name = `${fname} ${lname}`.trim()
-    const token = randomUUID()
 
     if (type !== 'subscribe') {
         return res.status(200).send('Ignored')
     }
 
+    if (!email || !id) {
+        return res.status(400).send('Missing email or id')
+    }
+
     try {
-        await addSubscriber({
-            _type: 'subscriber',
+        // Only used if this is the first call for this subscriber
+        const { token } = await getOrCreateSubscriber({
             name,
             email,
-            token,
-            active: true,
             mailchimpId: id,
+            token: randomUUID(),
         })
 
+        // Safe to repeat: every call writes the same token back
         await mailchimp.lists.updateListMember(
             process.env.MAILCHIMP_AUDIENCE_ID,
             email,
