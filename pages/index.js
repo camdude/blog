@@ -70,7 +70,7 @@ export default function Home() {
                 href="https://ingleburn.church"
                 target="_blank"
               >
-                St Barnabas Anclican Church
+                St Barnabas Anglican Church
               </a>
               {" "}in Ingleburn.
             </p>

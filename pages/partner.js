@@ -11,31 +11,30 @@ export default function Partner({ supportData }) {
       meta={{
         title: "Partner with Cameron",
         type: "website",
-        image: "/support-banner.png",
+        image: "/og/og-partner.png",
         url: "/partner",
         desc: "Would you be willing to prayerfully consider if you would be able to generously give to help me support the students on campus?",
       }}
     >
-      {/* <img className="BlogPost__coverImage" src="/support-banner.png" /> */}
       <Section color="secondary">
         <h2 className="heading-secondary">Partner with Cameron?</h2>
         <p className="paragraph">
           I’m very grateful for you considering how you can partner with me to
-          help support at college as I'm trained to prepare me serve in gospel
+          help support me at college as I'm trained to serve in gospel
           ministry.
         </p>
 
         <p className="paragraph">
-          Thankfully most of my expenses will be covered through goverment
+          Thankfully most of my expenses will be covered through government
           assistance and a paid ministry placement. Although my need is not
-          great, if you would like to support me financially you can contibute
+          great, if you would like to support me financially you can contribute
           to my scholarship through AFES.
         </p>
         <p className="paragraph">
-          Most importantly however I appreciate your prayers. You can stay
-          informed of what to prayer for through my prayer updates. want to. It
-          is only through your prayers and God's grace that I can do what I'm
-          currently doing.
+          Most importantly, however, I appreciate your prayers. You can stay
+          informed of what to pray for through my prayer updates. It is only
+          through your prayers and God's grace that I can do what I'm currently
+          doing.
         </p>
         <div className="section-support__buttons">
           <Button href="/subscribe">Support Prayerfully</Button>

@@ -3,6 +3,13 @@ module.exports = {
     SANITY_DATASET_NAME: process.env.SANITY_DATASET_NAME,
     SANITY_PROJECT_ID: process.env.SANITY_PROJECT_ID,
   },
+  // Old pages, kept as redirects so shared links still land somewhere
+  async redirects() {
+    return [
+      { source: "/support", destination: "/partner", permanent: true },
+      { source: "/about", destination: "/#about", permanent: true },
+    ];
+  },
   images: {
     remotePatterns: [
       {

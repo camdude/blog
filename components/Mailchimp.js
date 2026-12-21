@@ -1,10 +1,33 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 const Mailchimp = ({ title }) => {
   const u = "32170d69a75ab717fb3221bc2";
   const id = "c4ed95428a";
 
   const [inputState, setInputState] = useState({});
+
+  // The form posts straight to Mailchimp and the browser navigates away, so
+  // this just shows something is happening until their page loads
+  const [submitting, setSubmitting] = useState(false);
+
+  // Coming back with the Back button can restore this page from cache with
+  // the spinner still showing
+  useEffect(() => {
+    const reset = (e) => e.persisted && setSubmitting(false);
+    window.addEventListener("pageshow", reset);
+    return () => window.removeEventListener("pageshow", reset);
+  }, []);
+
+  const handleSubmit = (e) => {
+    // Stop double-clicks sending a second request. Not using `disabled`,
+    // which could drop the button's value from the post.
+    if (submitting) {
+      e.preventDefault();
+      return;
+    }
+    setSubmitting(true);
+  };
 
   const [fields, setFields] = useState([
     {
@@ -37,7 +60,7 @@ const Mailchimp = ({ title }) => {
         id="mailchimp_form"
         action={`https://gmail.us7.list-manage.com/subscribe/post?u=${u}&amp;id=${id}`}
         method="POST"
-        noValidate
+        onSubmit={handleSubmit}
       >
         <input type="hidden" name="u" value="eb05e4f830c2a04be30171b01" />
         <input type="hidden" name="id" value="8281a64779" />
@@ -61,12 +84,26 @@ const Mailchimp = ({ title }) => {
           })}
         </div>
         <div className="Mailchimp__submitContainer">
-          <input
+          <button
             className="Mailchimp__submit"
             type="submit"
             value="Subscribe"
             name="subscribe"
-          />
+            aria-busy={submitting}
+          >
+            {submitting ? (
+              <>
+                <FontAwesomeIcon
+                  className="Mailchimp__spinner"
+                  icon="spinner"
+                  spin
+                />
+                Subscribing…
+              </>
+            ) : (
+              "Subscribe"
+            )}
+          </button>
         </div>
 
         {/* real people should not fill this in and expect good things - do not remove this or risk form bot signups */}

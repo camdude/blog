@@ -86,5 +86,14 @@
       background-color: #444444 !important;
       color: #ffffff !important;
     }
+
+    &[aria-busy="true"] {
+      background-color: #444444 !important;
+      cursor: progress;
+    }
+  }
+
+  &__spinner {
+    margin-right: 0.8rem;
   }
 }

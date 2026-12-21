@@ -39,7 +39,7 @@ const ReactionElement = ({ children, subject = "", body = "", link }) => {
         </div>
         <Link
           className="ReactionElement__link"
-          href={`mailto:afes@cameronclifford.com?subject=${subject}&body=${body}`}
+          href={`mailto:mail@cameronclifford.com?subject=${subject}&body=${body}`}
         >
           <FontAwesomeIcon className="ReactionElement__icon" icon="reply" />
         </Link>

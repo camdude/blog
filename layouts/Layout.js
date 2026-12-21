@@ -5,6 +5,16 @@ import Navbar from "../layouts/Navbar";
 import Footer from "../layouts/Footer";
 import Script from "next/script";
 
+const SITE_URL = "https://cameronclifford.com";
+const DEFAULT_SHARE_IMAGE = "/og/og-default.png";
+
+// Facebook and friends need a full URL for og:image. Sanity images already
+// have one; our own files in public/ are site paths.
+const absoluteUrl = (image) => {
+  const path = image || DEFAULT_SHARE_IMAGE;
+  return path.startsWith("http") ? path : `${SITE_URL}${path}`;
+};
+
 export default function Layout({ meta, children }) {
   // GA3 - will be depricated in July 2023
   // useEffect(() => {
@@ -19,28 +29,27 @@ export default function Layout({ meta, children }) {
     <div>
       <Head>
         <title>{`${meta.title} | Cameron Clifford`}</title>
+        <link rel="icon" href="/favicon.ico" sizes="48x48" />
+        <link rel="icon" href="/icon.svg" type="image/svg+xml" />
         <link
           rel="icon"
+          href="/favicon-32x32.png"
           type="image/png"
-          href="/favicon-64x64.png"
-          sizes="64x64"
+          sizes="32x32"
         />
         <link
           rel="icon"
+          href="/favicon-16x16.png"
           type="image/png"
-          href="/favicon-512x512.png"
-          sizes="512x512"
+          sizes="16x16"
         />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="manifest" href="/site.webmanifest" />
+        <meta name="theme-color" content="#284B63" />
         <meta property="og:title" content={meta.title} />
         <meta property="og:type" content={meta.type} />
-        <meta
-          property="og:image"
-          content={meta.image || "/portrait-square.png"}
-        />
-        <meta
-          property="og:url"
-          content={`https://cameronclifford.com${meta.url}`}
-        />
+        <meta property="og:image" content={absoluteUrl(meta.image)} />
+        <meta property="og:url" content={`${SITE_URL}${meta.url}`} />
         <meta property="og:site_name" content="Cameron Clifford" />
         <meta name="description" content={meta.desc} />
       </Head>

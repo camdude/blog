@@ -86,6 +86,7 @@ export default function Blog({ blogs: initialBlogs, preview, tags }) {
       meta={{
         title: "Blog",
         type: "website",
+        image: "/og/og-blog.png",
         url: "/blog",
         desc: "Sermons I've preached, prayer updates from theological college and ministry, resources from ministry training, and the occasional side project.",
       }}

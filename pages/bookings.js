@@ -9,12 +9,11 @@ export default function Bookings() {
       meta={{
         title: "Bookings",
         type: "website",
-        image: "/support-banner.png",
+        image: "/og/og-bookings.png",
         url: "/bookings",
         desc: "Book a time to meet with me.",
       }}
     >
-      {/* <img className="BlogPost__coverImage" src="/support-banner.png" /> */}
       <Section color="secondary">
         <h2 className="heading-secondary">Book a time to meet with me</h2>
         <p className="paragraph">
