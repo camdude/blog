@@ -13,7 +13,7 @@ export default function Partner({ supportData }) {
         type: "website",
         image: "/og/og-partner.png",
         url: "/partner",
-        desc: "Would you be willing to prayerfully consider if you would be able to generously give to help me support the students on campus?",
+        desc: "Would you be willing to prayerfully consider if you would be able to generously give?",
       }}
     >
       <Section color="secondary">

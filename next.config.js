@@ -8,6 +8,8 @@ module.exports = {
     return [
       { source: "/support", destination: "/partner", permanent: true },
       { source: "/about", destination: "/#about", permanent: true },
+      // Vanity link; temporary so it can point elsewhere later
+      { source: "/next", destination: "/partner", permanent: false },
     ];
   },
   images: {
